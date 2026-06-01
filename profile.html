@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Profile</title>
+        <style>
+            html{
+                scroll-behavior: smooth;
+            }
+            body{
+                background: #EED9B9;
+                margin: 0;
+            }
+            header{
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1000px;                
+            }
+            #nav-head-container{
+                display: flex;
+                border: 2px solid #5E0006;
+                background-color: #5E0006;
+                height: 60px;
+                box-shadow: 8px 8px 20px 5px rgba(0,0,0,0.2);
+            }
+            #user-img{
+                position: absolute;
+                top: 15px;
+                left: 10px;
+            }
+            #head-title{
+                color: #EED9B9;
+                position: absolute;
+                top: 12px;
+                left: 60px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size: 17px;
+            }
+            #navbar-selection{
+                position: absolute;
+                top: 20px;
+                right: 60px;
+            } 
+
+            .nav-bar{
+                text-decoration: none;
+                color: #EED9B9;
+                font-family: Verdana;
+                font-size: 17px;
+                padding: 5px;
+            }
+            .nav-bar:hover{
+                color: #D53E0F;
+                text-decoration: #EED9B9 underline;
+            }
+            /* MAIN CONTAINER STYLE */
+            #profile-picture{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #logo-profile{
+                width: 170px;
+                margin-top: 100px;
+                margin-right: 10px;
+            }
+            .profile-title{
+                color:#5E0006;
+                font-size: 22px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                margin-top: -30px;
+            }
+            #icons{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #pd1{
+                margin-top: -250px;
+                margin-left: -60px;
+            }
+            #pd2{
+                margin-top: -195px;
+                margin-left: -20px;
+            }
+            #pd3{
+                margin-top: -140px;
+                margin-left: -20px;
+            }
+            #pd4{
+                margin-top: -85px;
+                margin-left: -20px;
+            }
+            #pd5{
+                margin-top: -30px;
+                margin-left: -20px;
+            }
+            .profile-info{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .pf-info{
+                font-size: 10px;
+                color:#5E0006;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+            }
+            #fb-link{
+                margin-top: -252px;
+                margin-left: 70px;
+                text-decoration: none;
+            }
+            #gh-link{
+                margin-top: -200px;
+                margin-left: 40px;
+                text-decoration: none;
+            }
+            #phone-number{
+                margin-top: -127px;
+                margin-left: 40px;
+            }
+            #gmail{
+                margin-top: -75px;
+                margin-left: 85px;
+            }
+            #location{
+                margin-top: -23px;
+                margin-left: 210px;
+            }
+
+            /* MAIN PROFILE STYLE */
+            #mainProfile{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 20px;
+                background-color:#5E0006;
+                box-shadow: -2px -2px 10px 5px rgba(0,0,0,0.2);
+            }
+
+            #profile-title{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color:#EED9B9;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size: 25px;
+            }    
+            .profile{
+                padding: 20px;
+                color:#EED9B9;
+                font-size: 13px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+            }
+            .highlight{
+                color:#D53E0F;
+            }
+            /* MAIN SKILL STYLE */
+            #mainSkills{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 20px;
+            }
+            #main-skill-title{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size: 25px;
+                color:#5E0006;
+            }
+            #t1{
+                margin-left: 90px;
+            }
+            .s-title{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 60px;
+                font-size: 20px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                color:#EED9B9;
+                font-weight: bold;
+                background-color:#5E0006;
+                border-radius: 3px;
+            }
+            .techImage{
+                padding: 5px;
+                border: 3px solid #5E0006
+            }
+            .toolsImage{
+                border: 3px solid #5E0006;
+                padding: 5px;
+            }
+
+            /* MAIN DESIGN STYLE */
+            #main-design-container{
+                background-color:#5E0006;
+                height: 670px;
+            }
+            .design-title{
+                color: #EED9B9;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 10px;
+            }
+            #tshirt-design{
+                color: #EED9B9;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size: 20px;
+                margin-top: 70px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #d1{
+                margin-left: 130px;
+            }
+            #o1{
+                margin-left: 220px;
+            }
+            .desImage{
+                padding: 15px;
+                border: 3px solid #EED9B9;
+            }
+            .othImage{
+                padding: 15px;
+                border: 3px solid #EED9B9;
+            }
+
+            /* MAIN CONTACT STYLE */
+            #main-contact-container{
+                background-color:#5E0006;
+                height: 350px;
+            }
+            #secondary-contact-container{
+                display:flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #contact-title{
+                color:#EED9B9;
+                font-size: 25px;
+                margin:20px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                display:flex;
+                justify-content: center;
+                align-items:center;
+            }
+            .c-title{
+                font-size: 20px;
+                color:#D53E0F;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                margin-left: -300px;
+            }
+            .links{
+                text-decoration: none;
+                font-family:Verdana, Geneva, Tahoma, sans-serif;
+                color:#EED9B9;
+                margin-left: -300px;
+            }
+            /* FORM STYLE */
+            #form{
+                margin-right: -300px;
+                background-color:#EED9B9;
+                border-radius: 7px;
+                box-shadow: 2px 2px 10px 8px rgba(0,0,0,0.2)inset;
+                width: 300px;
+            }
+            #form-title{
+                display:flex;
+                justify-content: center;
+                align-items:center;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size:15px;
+                color: #5E0006;
+            }
+            .log{
+                display:flex;
+                justify-content: center;
+                align-items:center;
+                padding:5px;
+                font-weight: bold;
+            }
+            .int{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                border-radius:6px;
+            }
+            .f-title{
+                color:#5E0006;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                font-size:15px;
+            }
+            #email{
+                height:30px;
+                width: 250px;
+                outline-color: #5E0006;
+                color:#EED9B9;
+                background-color:#5E0006;
+            }
+            #message{
+                height: 60px;
+                width:250px;
+                outline-color:#5E0006;
+                color:#EED9B9;
+                background-color:#5E0006;
+            }
+            #btns{
+                margin: 15px;
+            }
+            #submit{
+                height:30px;
+                width:255px;
+                padding: 5px;
+                color:#EED9B9;
+                background-color:#5E0006;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- MAIN HEAD AND NAVIGATION CONTAINER-->
+        <header>
+            <div id="nav-head-container">
+                <img id="user-img" src="logo-img/user-logo-pic.png" width="40">
+                <h1 id="head-title">Eachane Maglasang</h1>
+
+                <nav id="navbar-selection">
+                    <a id="n1" class="nav-bar" href="#">Profile</a>
+                    <a id="n2" class="nav-bar" href="#secondary-main-skill">Skills</a>
+                    <a id="n3" class="nav-bar" href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+        <!-- MAIN CONTAINER -->
+        <div id="mainContainer">
+            <div id="profile-picture">
+                <img id="logo-profile" src="logo-img/profile.jpg">
+                <h1 class="profile-title">Eachane D. Maglasang</h1>
+            </div>
+            <div id="icons">
+                <img id="pd1" class="profile-details" src="logo-img/fb-new.png" width="20px">
+                <img id="pd2" class="profile-details" src="logo-img/github-new.png" width="20px">
+                <img id="pd3" class="profile-details" src="logo-img/phone-new.png" width="20px">
+                <img id="pd4" class="profile-details" src="logo-img/mail-new.png" width="20px">
+                <img id="pd5" class="profile-details" src="logo-img/loc-new.png" width="20px">
+            </div>
+            <div class="profile-info">
+                <a class="pf-info" id="fb-link" href="https://www.facebook.com/maglasang.eachane" title="https://facebook.com/maglasang.eachane">Maglasang Eachane</a>
+            </div>
+            <div class="profile-info">
+                <a class="pf-info" id="gh-link" href="https://github.com/paradoxical-1" title="https://github.com/paradoxical-1">paradoxical-1</a>
+            </div>
+            <div class="profile-info">
+                <p class="pf-info" id="phone-number">09469420056</p>
+            </div>
+            <div class="profile-info">
+                <p class="pf-info" id="gmail">eachanem@gmail.com</p>
+            </div>
+            <div class="profile-info">
+                <p class="pf-info" id="location">Blk16 lot38, Jumaguicjic Ville, Roxas City, Capiz</p>
+            </div>
+        </div>
+        <!-- MAIN PROFILE CONTAINER -->
+        <div id="mainProfile">
+            <div id="secondary-profile-container">
+                <h1 id="profile-title">Profile</h1>
+                <div id="personal-info">
+                    <p class="profile">I am <span class="highlight">EACHANE D. MAGLASANG</span> a <span class="highlight">COMPUTER SCIENCE</span> student, enrolled at Capiz State University: Pontevedra Campus. I am now 2nd year level in this program and if I am being honest; this program humbles me so bad to the point that I have to give up some of my habbits and things I love to do. By the way, I am 23 years old, I do love music, instruments such us Guitar, Piano, and Drums; and I do also love Mathematics and Science, you know I really love solving problems, logic. While studying, I continue to grow and believe in myself; still learning from those errors, bugs, and glitches I encounter.</p>
+
+                    <p class="profile">In this program, I have discovered that I excel in Graphic Design, Video and Photo Editing. Still a fast-learner, I adopt things nice and easy. When it comes to coding, I use <span class="highlight">Java, C, C++, HTML, and CSS.</span> For database: <span class="highlight">MySql, Microsoft Access.</span> Tools: <span class="highlight">Canva, Capcut,XAMPP, Visual Studio Code, SPCK Editor, Eclipes, GitHub, Pinterest</span> </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN SKILL CONTAINER -->
+        <div id="mainSkills">
+            <div id="secondary-main-skill">
+                <h1 id="main-skill-title">Skill</h1>
+                <div id="skill-container">
+                    <div class="skill-info">
+                        <p class="s-title" id="first-skill-title">Tech Stack</p>
+                        <img id="t1" class="techImage" src="logo-img/html-new.png" width="45px">
+                        <img class="techImage" src="logo-img/css-new.png" width="45px">
+                        <img class="techImage" src="logo-img/java-new.png" width="45px">
+                        <img class="techImage" src="logo-img/c-new.png" width="45px">
+                        <img class="techImage" src="logo-img/c++-new.png" width="45px">
+                    </div>
+                    <div class="skill-info">
+                        <p class="s-title" id="second-skill-title">Tools</p>
+                        <img class="toolsImage" src="logo-img/cc-logo.png" width="45px">
+                        <img class="toolsImage" src="logo-img/canva.jpg" width="45px">
+                        <img class="toolsImage" src="logo-img/eclipes.png" width="45px">
+                        <img class="toolsImage" src="logo-img/github (1).png" width="45px">
+                        <img class="toolsImage" src="logo-img/microsoft-access.png" width="45px">
+                        <img class="toolsImage" src="logo-img/spck.png" width="45px">
+                        <img class="toolsImage" src="logo-img/vsc.png" width="45px">
+                        <img class="toolsImage" src="logo-img/xampp.png" width="45px">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- MAIN DESIGN CONTAINER -->
+        <div id="main-design-container">
+                <h1 class="design-title">Previous Design</h1>
+                <div id="design-info-container">
+                    <h1 id="tshirt-design">Polo Shirt / T-Shirt Design</h1>
+                </div>
+                <div class="design-img">
+                    <img id="d1" class="desImage" src="logo-img/layout2.png" width="231px">
+                    <img class="desImage" src="logo-img/Layout 3.png" width="200px">
+                    <img class="desImage" src="logo-img/Layout 4.png" width="200px">
+                    <img class="desImage" src="logo-img/layout5.png" width="231px">
+                </div>
+                <h1 class="design-title">others</h1>
+                <div id="other-design">
+                    <img id="o1" class="othImage" src="logo-img/layout6.png" width="200px">
+                    <img class="othImage" src="logo-img/layout8.png" width="305px">
+                    <img class="othImage" src="logo-img/layout7.png" width="200px">
+                </div>
+        </div>
+        <!-- MAIN CONTACT CONTAINER -->
+        <div id="main-contact-container">
+            <h1 id="contact-title">Contact</h1>
+            <div id="secondary-contact-container">
+                <div id="contact-info">
+                    <p class="c-title">Facebook</p>
+                    <a class="links" href="https://www.facebook.com/maglasang.eachane" title="https://facebook.com/maglasang.eachane">Maglasang Eachane</a>
+                    <p class="c-title">Tiktok</p>
+                    <a class="links" href="https://www.tiktok.com/@teryxk" title="https://www.tiktok.com/@teryxk">Kyraxys R.</a>
+                </div>
+                <!-- FORM -->
+                <div id="form">
+                    <h2 id="form-title">Send us a feedback</h2>
+                    <form class="log">
+                        <label for="email" class="f-title" >Email</label>
+                    </form>
+                    <div class="int">
+                        <input class="int" id="email" type="email" placeholder="Unknown123@hotmail.com" required>
+                    </div>
+                    <form class="log">
+                        <label for="message" class="f-title" >Comment</label>
+                    </form>
+                    <div class="int">
+                        <input class="int" id="message" type="text" placeholder="Your comment" require>
+                    </div>
+                    <div class="int" id="btns">
+                        <button id="submit">Submit your feedback</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
